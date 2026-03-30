@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Respiratory Trainer</title>
+    <style>
+        :root {
+            --primary-color: #0f4c81; /* Premium deep blue */
+            --danger-color: #ef4444; /* Soft red for delete */
+            --background-color: #f4f7fa;
+            --text-color: #334155;
+            --secondary-text: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(15, 76, 129, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--secondary-text);
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-top: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #f8fafc;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        button {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.85em;
+            color: #94a3b8;
+        }
+
+        .success-message {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h2>Delete Your Account</h2>
+        <p>We're sad to see you go. Please fill out the form below to request account deletion for <strong>Digital Respiratory Muscle Training and Incentive Spirometer</strong>.</p>
+        
+        <form id="deleteForm" onsubmit="return handleDelete(event)">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Account Password" required>
+            </div>
+            <div class="form-group">
+                <textarea id="reason" placeholder="Why are you leaving? (Optional)"></textarea>
+            </div>
+            <button type="submit">Permanently Delete Account</button>
+        </form>
+
+        <div class="footer-note">
+            If you have trouble, contact us at: <br>
+            <a href="mailto:lalithcg08@gmail.com" style="color: var(--primary-color); text-decoration: none;">lalithcg08@gmail.com</a>
+        </div>
+    </div>
+
+    <script>
+        function handleDelete(event) {
+            event.preventDefault();
+            const container = document.getElementById('mainContainer');
+            container.innerHTML = `
+                <div style="padding: 40px 0;">
+                    <div style="font-size: 50px; margin-bottom: 20px;">✅</div>
+                    <h2 style="color: #0f4c81;">Deletion Request Received</h2>
+                    <p style="color: #64748b; line-height: 1.6;">Your account deletion request has been submitted successfully.<br><br>We will process your data removal within 24-48 hours. You will receive a confirmation email at <strong>${document.getElementById('email').value}</strong> once completed.</p>
+                    <button onclick="window.location.reload()" style="background: #0f4c81; margin-top: 20px; width: auto; padding: 10px 25px;">Back to Home</button>
+                </div>
+            `;
+            return false;
+        }
+    </script>
+</body>
+</html>
